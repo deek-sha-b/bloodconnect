@@ -1,0 +1,201 @@
+<?php
+session_start();
+include('header/header.php');
+include('header/connection.php');
+if(isset($_SESSION['loggedin'])==true){
+	include('header/navadmin.php');
+}
+else {
+	include('header/navuser.php');
+}
+?>
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>Registration</title>
+	<link rel="icon" href="icon/reg.png" />
+	<link rel="stylesheet" href=
+"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity=
+"sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<style type="text/css">
+
+        label { display: inline-block; width: 130px; text-align: center;font-size:15px; }
+		#first{
+	width:200px;
+	height:30px;
+}
+#first:hover{
+	
+	border-color:black;
+}
+#color{
+	color:black;
+}
+		ul{
+			margin:0px;
+			padding:0px;
+			list-style: none;
+		}
+		ul li{
+			float:left;
+			width:220px;
+			height:40px;
+			background-color:#27ae60;
+			opacity:.8;
+			line-height: 40px;
+			
+			font-size:20px;
+			margin-right:2px;
+		}
+
+		ul li a{
+			text-decoration: none;
+			color:black;
+			text-transform: uppercase;
+			font-weight: bold;
+			display:block;
+		}
+		ul li a:hover{
+			background-color:red;
+		}
+		ul li ul li{
+			display:none;
+		}
+		ul li:hover ul li{
+			display:block;
+		}
+
+		.reg{
+			height: 550px;
+		margin-left: 500px;
+		border:none;
+        background-color:rgba(255, 255, 255, 0.8);
+		margin-left:35%;
+		border-radius:20px;
+		padding:20px 30px;
+		box-shadow:0 0 20px 9px rgba(0, 0, 0, 0.12);
+		max-width:400px;
+		width:100;
+		align-items:center;
+		justify-content:center;
+		}
+		#button{
+		width:150px;
+			padding: 8px;
+			margin-left:40px;
+			border-radius:20px;
+			margin:35px 0;
+			position:relative;
+			outline:none;
+			border:none;
+			margin-right:20px;
+			box-shadow:-3px -5px 10px white inset,3px 5px 10px rgba(114,113,113,0.4);
+		}
+#button:hover{
+	background:rgb(108, 106, 106);
+	color:white;
+	box-shadow:-3px -5px 10px white inset,3px 5px 10px rgba(172, 169, 169, 0.4)inset;
+}
+	</style>
+</head>
+<body>
+
+
+	</ul>
+
+
+
+<h2 align="center">Patient Registration</h2>
+    <br />
+
+	<form style="text-align:justify;font-size:18px;color:#FF5733 "class="reg" method="post"> <!--Registration Form-->
+		<label for="first" id="color"><i class="fa-solid fa-user"></i> Full Name:</label>
+		<input id="first" type="text" name="name" autofocus required />
+
+
+		<br /><br />
+
+		<label id="color"><i class="fa-solid fa-droplet"></i>  Blood Group:</label>
+
+		<select name="bgroup">
+			<option>Select</option>
+			<option>A+</option>
+			<option>A-</option>
+			<option>B+</option>
+			<option>B-</option>
+			<option>AB+</option>
+			<option>AB-</option>
+			<option>O+</option>
+			<option>O-</option>
+
+			</select>
+
+		<br /><br />
+
+		<label for="Gender"id="color"><i class="fa-solid fa-person-half-dress"></i>   Gender:</label>
+		<input type="radio" id="color" name="gender" value="Male"/>Male
+		<input type="radio"id="color" name="gender" value="Female"/>Female
+
+		<br /><br />
+
+		<label for="age" id="color"><i class="fa-solid fa-calendar-days"></i>  Age:</label>
+		<input  id="first" type="text" placeholder="" name="age" />
+		<br /><br />
+		<label for="weight" id="color"><i class="fa-solid fa-weight-scale"></i>  Weight:</label>
+		<input  id="first" type="text" name="weight" placeholder="" />
+		<br /> <br />
+
+
+
+		<label for="phone" id="color"><i class="fa-solid fa-phone"></i>  Phone Number:</label> 
+		<input id="first" type="tel" name="number" required />
+
+		<br /><br />
+
+		<label for="address" id="color"><i class="fa-solid fa-location-dot"></i>  Address:</label>
+		<textarea name="address" id="first"  cols="35" rows="2"></textarea> <!--Textarea for address-->
+<br><br />
+		<input id="button" name="sub" type="submit" value="Submit" style="background-color:#1797DB;font-size:18px;" />
+		<input id="button" type="reset" value="Reset" style="background-color:#ff0000;font-size:18px;" />
+		<br /><br />
+
+	</form>
+
+
+    <?php
+    if(isset($_POST['sub'])){
+        $name=$_POST['name'];
+        $bgroup=$_POST['bgroup'];
+        $gender=$_POST['gender'];
+        $age=$_POST['age'];
+        $weight=$_POST['weight'];
+        $number=$_POST['number'];
+        $address=$_POST['address'];
+				$id=uniqid();
+
+
+        $q=$db->prepare("INSERT INTO patient(id,name,bgroup,gender,age,weight,number,address) VALUES (:id,:name,:bgroup,:gender,:age,:weight,:number,:address)");
+
+        $q->bindValue('id',$id);
+        $q->bindValue('name',$name);
+        $q->bindValue('bgroup',$bgroup);
+        $q->bindValue('gender',$gender);
+        $q->bindValue('age',$age);
+        $q->bindValue('weight',$weight);
+        $q->bindValue('number',$number);
+        $q->bindValue('address',$address);
+
+				if($q->execute()){
+	          echo "<script>alert('Registration Succesfull!')</script>";
+        }
+        else{
+            echo "<script>alert('Registration Failed!')</script>";
+        }
+    }
+
+    ?>
+
+</body>
+</html>
