@@ -6,13 +6,13 @@ The application provides separate functionalities for **Donors, Recipients, and 
 
 ## ✨ Features
 
-- 👤 **Donor & Recipient Registration**
-- 🔐 **Login and Authentication**
-- 🩸 **Blood Group Search**
-- 📋 **Blood Request Management**
-- 🔎 **Donor Matching**
-- 👨‍💼 **Admin Dashboard**
-- 📊 **Donation Management**
+- Donor & Recipient Registration
+- Login and Authentication
+- Blood Group Search
+- Blood Request Management
+- Donor Matching
+- Admin Dashboard
+- Donation Management
 
 ## 🛠️ Technologies
 
